@@ -109,8 +109,8 @@ export function LoginForm({ isConfigured }: LoginFormProps) {
   return (
     <div className="w-full max-w-[420px]">
       <div className="mb-6 text-center">
-        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl overflow-hidden shadow-sm">
-          <img src="/img/image.png" alt="KDM JOKI Logo" className="h-11 w-11 object-cover" />
+        <div className="mx-auto mb-3 flex h-17 w-17 items-center justify-center rounded-xl overflow-hidden shadow-sm">
+          <img src="/img/image.png" alt="KDM JOKI Logo" className="h-17 w-17 object-cover" />
         </div>
         <h1 className="text-xl font-semibold tracking-tight text-[#172B4D]">
           KDM JOKI
