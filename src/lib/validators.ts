@@ -39,7 +39,7 @@ export const subjectSchema = z.object({
     .trim()
     .min(2, "Kode mata kuliah minimal 2 karakter")
     .max(32, "Kode mata kuliah maksimal 32 karakter")
-    .transform((v) => v.toFixed()),
+    .transform((v) => v.toUpperCase()),
   name: z
     .string()
     .trim()
