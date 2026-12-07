@@ -109,14 +109,14 @@ export function LoginForm({ isConfigured }: LoginFormProps) {
   return (
     <div className="w-full max-w-[420px]">
       <div className="mb-6 text-center">
-        <div className="mx-auto mb-3 flex h-17 w-17 items-center justify-center rounded-xl overflow-hidden shadow-sm">
-          <img src="/img/image.png" alt="KDM JOKI Logo" className="h-17 w-17 object-cover" />
+        <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-xl overflow-hidden shadow-sm">
+          <img src="/img/image.png" alt="KDM JOKI Logo" className="h-20 w-20 object-cover" />
         </div>
         <h1 className="text-xl font-semibold tracking-tight text-[#172B4D]">
           KDM JOKI
         </h1>
         <p className="mt-1 text-xs text-slate-500">
-          Personal Business &amp; Revenue Management
+          Personal Business &​amp; Revenue Management
         </p>
       </div>
 
@@ -304,7 +304,7 @@ export function LoginForm({ isConfigured }: LoginFormProps) {
 
         <div className="mt-5 flex items-center justify-center gap-1.5 border-t border-[#E5E7EB] pt-4 text-[11px] text-slate-500">
           <ShieldCheck className="h-3.5 w-3.5 text-[#16845B]" />
-          <span>Akses privat khusus pemilik · Dilindungi Supabase Auth &amp; RLS</span>
+          <span>Akses privat khusus pemilik · Dilindungi Supabase Auth &​amp; RLS</span>
         </div>
       </div>
     </div>
