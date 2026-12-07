@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowDownUp,
+  Calendar,
   ChevronLeft,
   ChevronRight,
   Edit3,
@@ -340,27 +341,33 @@ export function TransactionsClient({
             ))}
           </select>
 
-          <input
-            type="date"
-            aria-label="Dari tanggal"
-            value={startDate}
-            onChange={(e) => {
-              setStartDate(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs text-[#172B4D] focus:border-[#172B4D] focus:outline-none"
-          />
+          <div className="relative">
+            <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="date"
+              aria-label="Dari tanggal"
+              value={startDate}
+              onChange={(e) => {
+                setStartDate(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-xs text-[#172B4D] focus:border-[#172B4D] focus:outline-none focus:ring-2 focus:ring-[#172B4D]/10"
+            />
+          </div>
 
-          <input
-            type="date"
-            aria-label="Sampai tanggal"
-            value={endDate}
-            onChange={(e) => {
-              setEndDate(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs text-[#172B4D] focus:border-[#172B4D] focus:outline-none"
-          />
+          <div className="relative">
+            <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="date"
+              aria-label="Sampai tanggal"
+              value={endDate}
+              onChange={(e) => {
+                setEndDate(e.target.value);
+                setPage(1);
+              }}
+              className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-xs text-[#172B4D] focus:border-[#172B4D] focus:outline-none focus:ring-2 focus:ring-[#172B4D]/10"
+            />
+          </div>
 
           <div className="flex items-center justify-between lg:justify-end gap-2">
             {hasActiveFilters ? (
