@@ -39,7 +39,7 @@ export const subjectSchema = z.object({
     .trim()
     .min(2, "Kode mata kuliah minimal 2 karakter")
     .max(32, "Kode mata kuliah maksimal 32 karakter")
-    .transform((v) => v.toUpperCase()),
+    .transform((v) => v.toFixed()),
   name: z
     .string()
     .trim()
@@ -131,12 +131,13 @@ export const businessSettingsSchema = z.object({
     .max(500, "Catatan default maksimal 500 karakter")
     .optional()
     .default(""),
+  profile_picture_url: z
+    .string()
+    .optional()
+    .nullable()
+    .default(null),
 });
-profile_picture_url: z
-  .string()
-  .optional()
-  .nullable()
-  .default(null),
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SubjectInput = z.infer<typeof subjectSchema>;
 export type ServiceTypeInput = z.infer<typeof serviceTypeSchema>;
