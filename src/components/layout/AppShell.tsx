@@ -64,30 +64,12 @@ export function AppShell({ ownerEmail, settings, children }: AppShellProps) {
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 min-w-0"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#172B4D] text-white">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-4 w-4"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 7.5C4 5.84315 5.34315 4.5 7 4.5H17C18.6569 4.5 20 5.84315 20 7.5V16.5C20 18.1569 18.6569 19.5 17 19.5H7C5.34315 19.5 4 18.1569 4 16.5V7.5Z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-              />
-              <path
-                d="M8 13.5L10.75 16L16 9.5"
-                stroke="#34D399"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg overflow-hidden">
+            <img src="/img/image.png" alt="KDM JOKI Logo" className="h-8 w-8 object-cover" />
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold tracking-tight text-[#172B4D]">
-              {settings.business_name || "JOKI MANAGEMENT"}
+              {settings.business_name || "KDM JOKI"}
             </p>
             <p className="truncate text-[11px] text-slate-400">
               Revenue Workspace
@@ -140,8 +122,16 @@ export function AppShell({ ownerEmail, settings, children }: AppShellProps) {
       {/* Bottom Profile, Website Info & Logout */}
       <div className="border-t border-[#E5E7EB] p-3.5 space-y-3">
         <div className="flex items-center gap-2.5 rounded-lg bg-[#F7F8FA] p-2.5 border border-[#E5E7EB]/80">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#172B4D] text-xs font-semibold text-white">
-            {initials}
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full overflow-hidden bg-[#172B4D]">
+            {settings.profile_picture_url ? (
+              <img
+                src={settings.profile_picture_url}
+                alt="Profile"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <span className="text-xs font-semibold text-white">{initials}</span>
+            )}
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-semibold text-[#172B4D]">
@@ -152,7 +142,7 @@ export function AppShell({ ownerEmail, settings, children }: AppShellProps) {
         </div>
 
         <div className="flex items-center justify-between px-1 text-[11px] text-slate-400">
-          <span>JOKI MANAGEMENT</span>
+          <span>KDM JOKI</span>
           <span className="inline-flex items-center gap-1 text-[#16845B]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#16845B]" />
             Cloud Sync
@@ -191,7 +181,7 @@ export function AppShell({ ownerEmail, settings, children }: AppShellProps) {
             <Menu className="h-4 w-4" />
           </button>
           <span className="truncate text-sm font-semibold text-[#172B4D]">
-            {settings.business_name || "JOKI MANAGEMENT"}
+            {settings.business_name || "KDM JOKI"}
           </span>
         </div>
         <div className="flex items-center gap-2">

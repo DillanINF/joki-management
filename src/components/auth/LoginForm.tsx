@@ -43,7 +43,7 @@ export function LoginForm({ isConfigured }: LoginFormProps) {
 
   const urlErrorMessage =
     urlError === "unauthorized_owner"
-      ? "Akun tersebut tidak memiliki izin sebagai pemilik JOKI MANAGEMENT."
+      ? "Akun tersebut tidak memiliki izin sebagai pemilik KDM JOKI."
       : urlError === "auth_callback_failed"
         ? "Tautan autentikasi tidak valid atau telah kedaluwarsa."
         : null;
@@ -65,7 +65,7 @@ export function LoginForm({ isConfigured }: LoginFormProps) {
         setErrorMsg(result.error);
         return;
       }
-      toast.success("Login berhasil", "Selamat datang kembali di JOKI MANAGEMENT.");
+      toast.success("Login berhasil", "Selamat datang kembali di KDM JOKI.");
       const safeTarget = redirectTo.startsWith("/") ? redirectTo : "/";
       router.replace(safeTarget);
       router.refresh();
@@ -109,29 +109,11 @@ export function LoginForm({ isConfigured }: LoginFormProps) {
   return (
     <div className="w-full max-w-[420px]">
       <div className="mb-6 text-center">
-        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#172B4D] text-white shadow-sm">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="h-5 w-5"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 7.5C4 5.84315 5.34315 4.5 7 4.5H17C18.6569 4.5 20 5.84315 20 7.5V16.5C20 18.1569 18.6569 19.5 17 19.5H7C5.34315 19.5 4 18.1569 4 16.5V7.5Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M8 13.5L10.75 16L16 9.5"
-              stroke="#34D399"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl overflow-hidden shadow-sm">
+          <img src="/img/image.png" alt="KDM JOKI Logo" className="h-11 w-11 object-cover" />
         </div>
         <h1 className="text-xl font-semibold tracking-tight text-[#172B4D]">
-          JOKI MANAGEMENT
+          KDM JOKI
         </h1>
         <p className="mt-1 text-xs text-slate-500">
           Personal Business &amp; Revenue Management

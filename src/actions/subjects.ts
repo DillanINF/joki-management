@@ -35,6 +35,7 @@ export async function createSubjectAction(
     .insert({
       code: parsed.data.code,
       name: parsed.data.name,
+      user_id: auth.owner.id,
     })
     .select("*")
     .single();

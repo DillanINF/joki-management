@@ -32,6 +32,7 @@ export async function createServiceTypeAction(
     .insert({
       name: parsed.data.name,
       description: parsed.data.description,
+      user_id: auth.owner.id,
     })
     .select("*")
     .single();

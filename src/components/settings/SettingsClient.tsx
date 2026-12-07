@@ -4,17 +4,21 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  Camera,
   CheckCircle2,
   Database,
   KeyRound,
   Loader2,
   Save,
   ShieldCheck,
+  Upload,
+  X,
 } from "lucide-react";
 import { updatePasswordAction } from "@/actions/auth";
 import {
   seedInitialCatalogAction,
   updateBusinessSettingsAction,
+  uploadProfilePictureAction,
 } from "@/actions/settings";
 import { useToast } from "@/components/ui/ToastProvider";
 import {
@@ -65,6 +69,10 @@ export function SettingsClient({
 
   // Seed initial data
   const [seeding, setSeeding] = useState(false);
+
+  // Profile picture upload
+  const [uploadingPicture, setUploadingPicture] = useState(false);
+  const [pictureError, setPictureError] = useState<string | null>(null);
 
   async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
@@ -154,6 +162,53 @@ export function SettingsClient({
     }
   }
 
+  async function handleProfilePictureUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setPictureError(null);
+    setUploadingPicture(true);
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await uploadProfilePictureAction(formData);
+      if (!res.success) {
+        setPictureError(res.error);
+        return;
+      }
+      toast.success("Foto profil diperbarui");
+      router.refresh();
+    } catch {
+      setPictureError("Gagal mengupload foto profil.");
+    } finally {
+      setUploadingPicture(false);
+    }
+  }
+
+  async function handleRemoveProfilePicture() {
+    setPictureError(null);
+    setUploadingPicture(true);
+
+    try {
+      const res = await updateBusinessSettingsAction({
+        ...settings,
+        profile_picture_url: "",
+      });
+      if (!res.success) {
+        setPictureError(res.error);
+        return;
+      }
+      toast.success("Foto profil dihapus");
+      router.refresh();
+    } catch {
+      setPictureError("Gagal menghapus foto profil.");
+    } finally {
+      setUploadingPicture(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -174,6 +229,67 @@ export function SettingsClient({
           <p className="mt-0.5 text-xs text-slate-500">
             Informasi ini tampil pada sidebar dashboard dan header laporan PDF/Excel.
           </p>
+
+          {/* Profile Picture Upload */}
+          <div className="mt-4 flex items-center gap-4">
+            <div className="relative h-20 w-20 shrink-0 rounded-full overflow-hidden border-2 border-[#E5E7EB] bg-[#F7F8FA]">
+              {settings.profile_picture_url ? (
+                <img
+                  src={settings.profile_picture_url}
+                  alt="Profile"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-[#172B4D] text-white text-lg font-semibold">
+                  {ownerName
+                    .split(" ")
+                    .slice(0, 2)
+                    .map((n) => n[0]?.toUpperCase() ?? "")
+                    .join("") || "PB"}
+                </div>
+              )}
+            </div>
+            <div className="flex-1 space-y-2">
+              <div className="flex items-center gap-2">
+                <label
+                  htmlFor="profile-picture-upload"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-[#172B4D] hover:bg-slate-50 cursor-pointer transition-colors"
+                >
+                  {uploadingPicture ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Upload className="h-3.5 w-3.5" />
+                  )}
+                  {uploadingPicture ? "Mengupload..." : "Ganti Foto"}
+                </label>
+                <input
+                  id="profile-picture-upload"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleProfilePictureUpload}
+                  disabled={uploadingPicture}
+                  className="hidden"
+                />
+                {settings.profile_picture_url && (
+                  <button
+                    type="button"
+                    onClick={handleRemoveProfilePicture}
+                    disabled={uploadingPicture}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-60 transition-colors"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    Hapus
+                  </button>
+                )}
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Format: JPG, PNG. Maksimal 2MB. Rasio persegi disarankan.
+              </p>
+              {pictureError ? (
+                <p className="text-[11px] text-rose-600">{pictureError}</p>
+              ) : null}
+            </div>
+          </div>
 
           <form onSubmit={handleSaveProfile} className="mt-4 space-y-4">
             {profileError ? (

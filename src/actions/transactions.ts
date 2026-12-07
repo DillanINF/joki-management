@@ -49,6 +49,7 @@ export async function createTransactionAction(
       work_status: parsed.data.work_status,
       payment_status: parsed.data.payment_status,
       notes: parsed.data.notes ?? "",
+      user_id: auth.owner.id,
     })
     .select(
       `

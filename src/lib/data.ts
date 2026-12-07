@@ -29,6 +29,7 @@ function normalizeTransaction(row: Record<string, unknown>): TransactionWithRela
     payment_status:
       row.payment_status as TransactionWithRelations["payment_status"],
     notes: row.notes ? String(row.notes) : "",
+    user_id: String(row.user_id),
     created_at: String(row.created_at),
     updated_at: String(row.updated_at),
     subject: rawSubject
@@ -129,11 +130,12 @@ export async function getBusinessSettings(): Promise<BusinessSettings> {
   return {
     id: "",
     owner_name: owner.email.split("@")[0] || "Pemilik Bisnis",
-    business_name: "JOKI MANAGEMENT",
+    business_name: "KDM JOKI",
     business_tagline: "Personal Academic Service & Revenue Management",
     contact_email: owner.email,
     contact_phone: "",
     default_notes: "",
+    user_id: owner.id,
     updated_at: new Date().toISOString(),
   };
 }

@@ -11,6 +11,7 @@ export interface Subject {
   code: string;
   name: string;
   is_archived: boolean;
+  user_id: string;
   created_at: string;
   updated_at: string;
 }
@@ -28,6 +29,7 @@ export interface ServiceType {
   name: string;
   description: string | null;
   is_archived: boolean;
+  user_id: string;
   created_at: string;
   updated_at: string;
 }
@@ -51,6 +53,7 @@ export interface Transaction {
   work_status: WorkStatus;
   payment_status: PaymentStatus;
   notes: string | null;
+  user_id: string;
   created_at: string;
   updated_at: string;
 }
@@ -81,6 +84,8 @@ export interface BusinessSettings {
   contact_email: string | null;
   contact_phone: string | null;
   default_notes: string | null;
+  profile_picture_url: string | null;
+  user_id: string;
   updated_at: string;
 }
 

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "JOKI MANAGEMENT — Personal Business & Revenue Management",
-    template: "%s | JOKI MANAGEMENT",
+    default: "KDM JOKI — Personal Business & Revenue Management",
+    template: "%s | KDM JOKI",
   },
   description:
     "Sistem manajemen bisnis pribadi untuk mencatat, mengelola, dan memantau transaksi jasa pengerjaan tugas akademik secara terintegrasi.",
