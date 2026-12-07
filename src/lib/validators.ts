@@ -132,7 +132,11 @@ export const businessSettingsSchema = z.object({
     .optional()
     .default(""),
 });
-
+profile_picture_url: z
+  .string()
+  .optional()
+  .nullable()
+  .default(null),
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SubjectInput = z.infer<typeof subjectSchema>;
 export type ServiceTypeInput = z.infer<typeof serviceTypeSchema>;
