@@ -194,7 +194,7 @@ export function SettingsClient({
     try {
       const res = await updateBusinessSettingsAction({
         ...settings,
-        profile_picture_url: "",
+        profile_picture_url: "null",
       });
       if (!res.success) {
         setPictureError(res.error);
