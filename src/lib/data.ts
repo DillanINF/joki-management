@@ -136,6 +136,7 @@ export async function getBusinessSettings(): Promise<BusinessSettings> {
     contact_phone: "",
     default_notes: "",
     user_id: owner.id,
+    profile_picture_url: null,
     updated_at: new Date().toISOString(),
   };
 }
